@@ -1,12 +1,12 @@
 import utils
 
-def part1(list1: [int], list2: [int]) -> int:
+def part1(list1: list[int], list2: list[int]) -> int:
     list1.sort()
     list2.sort()
     return sum(map(lambda e: abs(e[0]-e[1]),
         zip(list1, list2)))
 
-def part2(list1: [int], list2: [int]) -> int:
+def part2(list1: list[int], list2: list[int]) -> int:
     return sum([i * len(list(filter(lambda e: e == i, list2))) for i in list1])
 
 
@@ -20,6 +20,6 @@ if __name__ == '__main__':
     int_datas = [utils.split_int(e) for e in datas]
     list1 = [e[0] for e in int_datas]
     list2 = [e[1] for e in int_datas]
-    
+
     print('Part 1:', part1(list1, list2))
     print('Part 2:', part2(list1, list2))
