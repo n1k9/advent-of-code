@@ -1,8 +1,9 @@
 import std/[os, strutils]
-import day01
+import utils
+import day01, day02
 
 
-proc readInput(path: string): seq[string] =
+proc readInputSeq(path: string): seq[string] =
   result = readFile(path).strip().splitLines()
 
 when isMainModule:
@@ -14,16 +15,24 @@ when isMainModule:
   let day  = paramStr(1)
   let part = paramStr(2)
   let path = paramStr(3)
-  let input = readInput(path)
-
+  
   echo "Day ", day, " Part ", part, ": "
   case day
   of "1":
+    let input = readInputSeq(path)
     case part
-    of "1": echo solveDay01Part1(input)
-    of "2": echo solveDay01Part2(input)
+    of "1": echo "- result: ", solveDay01Part1(input)
+    of "2": echo "- result: ", solveDay01Part2(input)
     else:
       echo "Unknown part for day 1"
+      quit(1)
+  of "2":
+    let input = readInput(path)
+    case part
+    of "1": echo "- result: ", solveDay02Part1(input)
+    of "2": echo "- result: ", solveDay02Part2(input)
+    else:
+      echo "Unknown part for day 2"
       quit(1)
   else:
     echo "Unknown day: ", day
