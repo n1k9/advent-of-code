@@ -6,7 +6,6 @@ let pattern = "roygbv"
 proc solveDay02Part1*(input: string): int =
     var waypoints = pattern & pattern
     var distance = 0
-    var index = 0
     for w in input:
         let dist = waypoints.find(w, start=1)
         distance += dist
