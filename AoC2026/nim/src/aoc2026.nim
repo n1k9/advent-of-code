@@ -1,10 +1,6 @@
 import std/[os, strutils]
 import utils
-import day01, day02
-
-
-proc readInputSeq(path: string): seq[string] =
-  result = readFile(path).strip().splitLines()
+import day01, day02, day03
 
 when isMainModule:
   if paramCount() < 3:
@@ -24,7 +20,7 @@ when isMainModule:
     of "1": echo "- result: ", solveDay01Part1(input)
     of "2": echo "- result: ", solveDay01Part2(input)
     else:
-      echo "Unknown part for day 1"
+      echo "Unknown part for day ", day 
       quit(1)
   of "2":
     let input = readInput(path)
@@ -32,7 +28,15 @@ when isMainModule:
     of "1": echo "- result: ", solveDay02Part1(input)
     of "2": echo "- result: ", solveDay02Part2(input)
     else:
-      echo "Unknown part for day 2"
+      echo "Unknown part for day ", day
+      quit(1)
+  of "3":
+    let input = readInputSeq(path)
+    case part
+    of "1": echo "- result: ", solveDay03Part1(input)
+    of "2": echo "- result: ", solveDay03Part2(input)
+    else:
+      echo "Unknown part for day ", day
       quit(1)
   else:
     echo "Unknown day: ", day
